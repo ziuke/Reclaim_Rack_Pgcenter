@@ -1,0 +1,109 @@
+{% load static %}
+{% include 'header.html' %}
+
+<div class="container my-5">
+    <h2 class="mb-3">Checkout — Payment</h2>
+
+    <div class="card p-3 mb-4">
+        <h5>Order Summary</h5>
+        <ul class="list-group mb-3">
+            {% for item in cart_items %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ item.product.name }}</strong>
+                    <div class="small text-muted">Qty: {{ item.quantity|default:1 }}</div>
+                </div>
+                <div>₹{{ item.product.current_rate|floatformat:2 }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="text-end"><strong>Total: ₹{{ total_price|floatformat:2 }}</strong></p>
+    </div>
+
+    <form method="post" action="{% url 'confirm_cart_payment' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label"><strong>Delivery Address</strong></label>
+            <textarea name="address" class="form-control" rows="2" required></textarea>
+        </div>
+
+        <h5>Select Payment Method</h5>
+
+        <div class="form-check">
+            <input class="form-check-input pay-radio" type="radio" name="payment_method" id="pm_cod" value="COD" checked>
+            <label class="form-check-label" for="pm_cod">Cash on Delivery (COD)</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input pay-radio" type="radio" name="payment_method" id="pm_upi" value="UPI">
+            <label class="form-check-label" for="pm_upi">UPI</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input pay-radio" type="radio" name="payment_method" id="pm_card" value="Card">
+            <label class="form-check-label" for="pm_card">Card (Credit / Debit)</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input pay-radio" type="radio" name="payment_method" id="pm_bank" value="Bank">
+            <label class="form-check-label" for="pm_bank">Bank Transfer</label>
+        </div>
+
+        <!-- UPI -->
+        <div id="upi_fields" class="mb-3" style="display:none;">
+            <label class="form-label">UPI ID</label>
+            <input type="text" name="upi_id" class="form-control" placeholder="example@bank">
+        </div>
+
+        <!-- Card -->
+        <div id="card_fields" style="display:none;">
+            <div class="mb-2">
+                <label class="form-label">Card Holder Name</label>
+                <input type="text" name="card_holder" class="form-control" placeholder="Name on card">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Card Number</label>
+                <input type="text" name="card_number" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">Expiry (MM/YY)</label>
+                    <input type="text" name="card_expiry" class="form-control" placeholder="MM/YY">
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">CVV</label>
+                    <input type="password" name="card_cvv" class="form-control" placeholder="CVV" maxlength="4">
+                    <small class="text-muted">CVV will not be stored in database.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bank -->
+        <div id="bank_fields" style="display:none;">
+            <div class="mb-2">
+                <label class="form-label">Account Number</label>
+                <input type="text" name="account_number" class="form-control">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">IFSC</label>
+                <input type="text" name="ifsc" class="form-control">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">Confirm & Place Orders</button>
+    </form>
+</div>
+
+<script>
+    function updatePaymentUI() {
+        const method = document.querySelector('.pay-radio:checked').value;
+        document.getElementById('upi_fields').style.display = (method === 'UPI') ? 'block' : 'none';
+        document.getElementById('card_fields').style.display = (method === 'Card') ? 'block' : 'none';
+        document.getElementById('bank_fields').style.display = (method === 'Bank') ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.pay-radio').forEach(r => r.addEventListener('change', updatePaymentUI));
+    // init
+    updatePaymentUI();
+</script>

@@ -1,0 +1,45 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!DOCTYPE html>
+<html>
+   
+      
+      <!-- services section start -->
+      <div class="services_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-4">
+                  <h1 class="services_taital"> Services</h1>
+                  <p class=" services_text">Selling products on a pre-owned platform helps individuals earn extra income while giving items a second life. From vehicles and electronics to sports equipment, toys, and cleaning tools, these products reach new owners, reducing waste and promoting sustainability. Buyers benefit from quality items at lower prices, making pre-owned selling a smart, eco-friendly, and practical solution for everyone.</p>
+                  <!-- <div class="readmore_btn"><a href="#">Read More</a></div> -->
+               </div>
+               <div class="col-md-8">
+                  <h1 class="services_taital">
+                     <div class="services_box">
+                        <div class="services_box_left">
+                           <h5 class="fashion_text">vehicle selling</h5>
+                           <div><img src="{% static 'images/icon-1.png' %}"></div>
+                        </div>
+                        <div class="services_box_right">
+                           <h5 class="fashion_text">Fashion</h5>
+                           <div><img src="{% static 'images/icon-2.png' %}"></div>
+                        </div>
+                     </div>
+                     <div class="services_box_2">
+                        <div class="services_box_left">
+                           <h5 class="fashion_text">Electronics Selling</h5>
+                           <div><img src="{% static 'images/icon-3.png' %}"></div>
+                        </div>
+                        <div class="services_box_right">
+                           <h5 class="fashion_text">Others</h5>
+                           <div><img src="{% static 'images/icon-4.png' %}"></div>
+                        </div>
+                     </div>
+                  </h1>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- services section end -->
+       {% include 'footer.html' %}

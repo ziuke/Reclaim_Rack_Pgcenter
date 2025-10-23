@@ -1,0 +1,52 @@
+{% load static %}
+{% include 'header.html' %}
+
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+<div class="cart-container">
+    <h2 class="cart-heading">My Cart</h2>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+        <p><strong>Total Items:</strong> {{ cart_items|length }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ total_amount }}</p>
+        {% if cart_items %}
+            <a href="{% url 'checkout' %}" class="btn btn-success checkout-btn">Proceed to Checkout</a>
+        {% endif %}
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-items">
+        {% for item in cart_items %}
+        <div class="cart-item-card">
+            <div class="cart-item-image">
+                {% if item.product.picture %}
+                    <img src="{{ item.product.picture.url }}" alt="{{ item.product.name }}">
+                {% else %}
+                    <img src="{% static 'images/no_image.png' %}" alt="No Image">
+                {% endif %}
+            </div>
+
+            <div class="cart-item-details">
+                <h4 class="product-name">{{ item.product.name }}</h4>
+                <p class="product-description">{{ item.product.description|truncatechars:60 }}</p>
+                <p class="product-seller"><strong>Seller:</strong> {{ item.product.user.username }}</p>
+                <p class="product-price">₹{{ item.product.current_rate }}</p>
+
+                <!-- Space of 2 lines -->
+                <div class="spacer"></div>
+
+                <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger remove-btn">
+                    <i class="bi bi-trash"></i> Remove
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted">Your cart is empty.</p>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">

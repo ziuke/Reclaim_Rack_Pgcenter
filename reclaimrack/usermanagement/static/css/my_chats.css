@@ -1,0 +1,66 @@
+/* Page Heading */
+.page-heading {
+    background-color: lightcyan;
+    color: darkblue;
+    padding: 15px 0;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* List Group Items */
+.list-group-item {
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+    padding: 10px;
+}
+
+.list-group-item:hover {
+    background-color: #f1faff;
+}
+
+/* Profile Image */
+.profile-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Placeholder for users without profile image */
+.profile-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #6c757d;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Username */
+.username {
+    font-weight: bold;
+    color: darkblue;
+}
+
+/* Product Name */
+.product-name {
+    color: black;
+}
+
+/* Message preview */
+.message-preview {
+    color: #333;
+}
+
+/* Timestamp */
+.timestamp {
+    font-size: 0.75rem;
+    color: #6c757d;
+}

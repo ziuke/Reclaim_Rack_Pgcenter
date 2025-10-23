@@ -1,0 +1,48 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-success mb-4">My Orders</h2>
+
+    <!-- User Info -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5>User Details</h5>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="d-flex justify-content-center gap-3 mb-4">
+        <a href="{% url 'wishlist_view' %}" class="btn btn-info">
+            View Wishlist ({{ wishlist_count }})
+        </a>
+        <a href="{% url 'cart_view' %}" class="btn btn-warning">
+            View Cart ({{ cart_count }})
+        </a>
+        <a href="{% url 'chat' user.id %}" class="btn btn-secondary">
+            Chat
+        </a>
+    </div>
+
+    <!-- Orders List -->
+    {% if orders %}
+    <div class="row">
+        {% for order in orders %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>{{ order.product.name }}</h5>
+                <p>Quantity: {{ order.quantity }}</p>
+                <p>Price: ₹{{ order.product.price }}</p>
+                <p>Status: 
+                    <span class="badge bg-primary">{{ order.status }}</span>
+                </p>
+                <p><small>Ordered On: {{ order.created_at|date:"M d, Y" }}</small></p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted">You have not placed any orders yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

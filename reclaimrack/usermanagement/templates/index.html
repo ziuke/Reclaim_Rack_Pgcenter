@@ -1,0 +1,173 @@
+{% load static %}
+{% include 'header.html' %}
+
+    <div class="header_section">
+        <div class="container-fluid">
+         <div class="banner_section layout_padding">
+            <div class="container">
+               <div class="row">
+                  <div class="col-md-6">
+                     <h1 class="banner_taital">SELL EVERY OLD THINGS & <span style="color: #2b2b2b;">BUY NEW</span></h1>
+                     <p class="banner_text">Every ending brings a new beginning—sell the old to welcome the new</p>
+                     <!-- <div class="started_text"><a href="#">Read More</a></div> -->
+                     <!-- <div class="play_icon"><img src="{% static 'images/play-icon.png' %}"></div> -->
+                  </div>
+                  <div class="col-md-6">
+                     <div id="banner_slider" class="carousel slide" data-ride="carousel">
+                        <div class="carousel-inner">
+                           <div class="carousel-item active">
+                              <div class="banner_img"><img src="{% static 'images/banner-img.png' %}"></div>
+                           </div>
+                           <div class="carousel-item">
+                              <div class="banner_img"><img src="{% static 'images\banner-img.png' %}"></div>
+                           </div>
+                           <div class="carousel-item">
+                              <div class="banner_img"><img src="{% static 'images\banner-img.png' %}"></div>
+                           </div>
+                        </div>
+                        <a class="carousel-control-prev" href="#banner_slider" role="button" data-slide="prev">
+                        <i class="fa fa-angle-left"></i>
+                        </a>
+                        <a class="carousel-control-next" href="#banner_slider" role="button" data-slide="next">
+                        <i class="fa fa-angle-right"></i>
+                        </a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- banner section end -->
+      </div>
+      <!-- header section end -->
+      
+      <!-- services section start -->
+      <div class="services_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-4">
+                  <h1 class="services_taital"> Services</h1>
+                  <p class=" services_text">Selling products on a pre-owned platform helps individuals earn extra income while giving items a second life. From vehicles and electronics to sports equipment, toys, and cleaning tools, these products reach new owners, reducing waste and promoting sustainability. Buyers benefit from quality items at lower prices, making pre-owned selling a smart, eco-friendly, and practical solution for everyone.</p>
+                  <!-- <div class="readmore_btn"><a href="#">Read More</a></div> -->
+               </div>
+               <div class="col-md-8">
+                  <h1 class="services_taital">
+                     <div class="services_box">
+                        <div class="services_box_left">
+                           <h5 class="fashion_text">vehicle selling</h5>
+                           <div><img src="{% static 'images/icon-1.png' %}"></div>
+                        </div>
+                        <div class="services_box_right">
+                           <h5 class="fashion_text">Fashion</h5>
+                           <div><img src="{% static 'images/icon-2.png' %}"></div>
+                        </div>
+                     </div>
+                     <div class="services_box_2">
+                        <div class="services_box_left">
+                           <h5 class="fashion_text">Electronics Selling</h5>
+                           <div><img src="{% static 'images/icon-3.png' %}"></div>
+                        </div>
+                        <div class="services_box_right">
+                           <h5 class="fashion_text">Others</h5>
+                           <div><img src="{% static 'images/icon-4.png' %}"></div>
+                        </div>
+                     </div>
+                  </h1>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- services section end -->
+      <!-- shop section start -->
+      <div class="blog_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12">
+                  <h1 class="blog_taital">PREMIUM ADVERTISEMENT</h1>
+               </div>
+            </div>
+    
+{% block content %}
+<div class="container mt-4">
+    
+    {% if advertisements %}
+    <div class="ad-scroll-container">
+        {% for ad in advertisements %}
+        <div class="ad-card">
+            <img src="{{ ad.image.url }}" alt="Advertisement" class="ad-image">
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="text-center text-muted">No advertisements available.</p>
+    {% endif %}
+</div>
+
+<style>
+/* Horizontal scroll container */
+.ad-scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #aaa transparent;
+}
+
+/* Each advertisement card */
+.ad-card {
+    flex: 0 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Enlarged image size, maintain aspect ratio */
+.ad-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 350px; /* Increased height for larger display */
+}
+
+/* Scrollbar style */
+.ad-scroll-container::-webkit-scrollbar {
+    height: 10px;
+}
+
+.ad-scroll-container::-webkit-scrollbar-thumb {
+    background-color: #aaa;
+    border-radius: 8px;
+}
+</style>
+{% endblock %}
+
+      <!-- shop section end -->
+      <!-- about section start -->
+      <div class="about_section layout_padding">
+         <div class="container-fluid">
+            <div class="row">
+               <div class="col-md-6 padding_left0">
+                  <div class="about_taital_main">
+                     <h1 class="about_taital">About Us</h1>
+                     <h6 style="font-size: 20px; font-family: 'Roboto', Arial, sans-serif; line-height: 1.6; font-weight: 500;">Welcome to our website! We make it easy for you to sell your old products and buy new ones all in one place. Whether you’re upgrading to something better or finding a new home for what you no longer use, our platform connects buyers and sellers quickly and safely. We believe in giving things a second life while helping you save time and money.
+                       <br></br>
+                        ARE YOU READY FOR THE POSTING YOUR ADS?
+                     </h6>
+                     
+                     <div class="btn_main">
+                        <div class="started_bt"><a href="{% url 'register' %}">Register</a></div>
+                        <div class="buy_bt active"><a href="{% url 'login' %}">Login</a></div>
+                        
+                        
+                     </div>
+                  </div>
+               </div>
+               <div class="col-md-6">
+                  <div class="about_img"><img src="{% static 'images/about-img.png' %}"></div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+      <!-- about section end -->

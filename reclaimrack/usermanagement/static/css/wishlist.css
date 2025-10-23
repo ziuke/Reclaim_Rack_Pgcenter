@@ -1,0 +1,62 @@
+body {
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.wishlist-heading {
+    background-color: lightcyan;
+    color: darkblue;
+    text-align: center;
+    font-weight: bold;
+    padding: 15px 0;
+    margin-bottom: 30px;
+    font-size: 28px;
+    border-radius: 8px;
+}
+
+/* Wishlist grid */
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Individual wishlist card */
+.wishlist-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Product image */
+.product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Product info titles in bold */
+.product-info h5,
+.product-info p strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Actions buttons centered */
+.product-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.product-actions .btn {
+    min-width: 80px;
+}

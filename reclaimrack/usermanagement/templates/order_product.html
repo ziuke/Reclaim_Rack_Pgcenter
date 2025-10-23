@@ -1,0 +1,10 @@
+{% load static %}
+{% include 'header.html' %}
+
+<h2>Order {{ product.name }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Order Now</button>
+</form>
+<a href="{% url 'all_products' %}">Back</a>

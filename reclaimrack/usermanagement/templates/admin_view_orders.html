@@ -1,0 +1,53 @@
+{% load static %}
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/ad_view_product.css' %}">
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">All User Orders</h2>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped align-middle">
+                <thead class="table-success text-center">
+                    <tr>
+                        <th>Sl.No</th>
+                        <th>Order ID</th>
+                        <th>User</th>
+                        <th>Product</th>
+                        <th>Product Image</th>
+                        <th>Quantity</th>
+                        <th>Total Price (₹)</th>
+                        <th>Status</th>
+                        <th>Ordered At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td class="text-center">#{{ order.id }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>{{ order.product.name }}</td>
+                        <td class="text-center">
+                            {% if order.product.picture %}
+                                <img src="{{ order.product.picture.url }}" alt="{{ order.product.name }}" width="80" height="80" style="object-fit:cover; border-radius:8px;">
+                            {% else %}
+                                <img src="{% static 'images/no-image.png' %}" alt="No Image" width="80" height="80" style="object-fit:cover; border-radius:8px;">
+                            {% endif %}
+                        </td>
+                        <td class="text-center">{{ order.quantity }}</td>
+                        <td class="text-center text-success fw-bold">{{ order.total_price }}</td>
+                        <td class="text-center">{{ order.status }}
+                            
+                        </td>
+                        <td class="text-center">{{ order.created_at|date:"d M Y, h:i A" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-muted">No orders have been placed yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

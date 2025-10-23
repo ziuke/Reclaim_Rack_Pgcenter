@@ -1,0 +1,72 @@
+{% load static %}
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/ad_view_product.css' %}">
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">My Sales Orders</h2>
+    {% if orders %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-success text-center">
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Product</th>
+                    <th>Buyer</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.user.username }}</td>
+                    <td class="text-center">{{ order.total_price }}</td>
+                    <td class="text-center">{{ order.status }}</td>
+                    <td class="text-center">{{ order.created_at|date:"d M Y, h:i A" }}</td>
+                    <td class="text-center">
+
+                        {% if order.status == 'Pending' %}
+                            <!-- Pending → Processing -->
+                            <a href="{% url 'update_order_status' order.id %}?action=next" class="btn btn-primary btn-sm">
+                                Processing
+                            </a>
+
+                        {% elif order.status == 'Processing' %}
+                            <!-- Processing → Approve / Reject -->
+                            <a href="{% url 'update_order_status' order.id %}?action=approve" class="btn btn-success btn-sm">
+                                Approve
+                            </a>
+                            <a href="{% url 'update_order_status' order.id %}?action=reject" class="btn btn-danger btn-sm">
+                                Reject
+                            </a>
+
+                        {% elif order.status == 'Approved' %}
+                            <!-- Approved → Transmit -->
+                            <a href="{% url 'update_order_status' order.id %}?action=next" class="btn btn-primary btn-sm">
+                                Transmit
+                            </a>
+
+                        {% elif order.status == 'Transmit' %}
+                            <!-- Transmit → Delivered -->
+                            <a href="{% url 'update_order_status' order.id %}?action=next" class="btn btn-primary btn-sm">
+                                Delivered
+                            </a>
+
+                        {% else %}
+                            <!-- Rejected / Delivered -->
+                            <span class="text-muted">Completed</span>
+                        {% endif %}
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-center">No sales orders yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

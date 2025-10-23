@@ -1,0 +1,87 @@
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Container for the whole account section */
+.account-container {
+    max-width: 900px;
+    margin: 60px auto; /* space below header */
+    padding: 0 15px;
+}
+
+/* Profile Card */
+.profile-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Profile Picture */
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* Default icon if no picture */
+.profile-icon {
+    font-size: 80px;
+    color: #0d6efd;
+    margin-bottom: 15px;
+}
+
+/* User info */
+.profile-card h3 {
+    margin: 0;
+    color: #0d6efd;
+}
+
+.profile-card p {
+    margin: 5px 0 0;
+    color: #333;
+}
+
+/* Action boxes row */
+.actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Individual action box */
+.action-box {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 180px;
+    padding: 25px 15px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.action-box:hover {
+    transform: translateY(-5px);
+}
+
+/* Icon inside action box */
+.action-box .icon {
+    font-size: 40px;
+    color: #198754;
+    margin-bottom: 10px;
+}
+
+/* Text inside action box */
+.action-box p {
+    margin: 0;
+    font-weight: 500;
+    color: #333;
+}

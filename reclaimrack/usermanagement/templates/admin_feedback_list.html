@@ -1,0 +1,36 @@
+{% load static %}
+{% include 'header.html' %}
+
+<link rel="stylesheet" href="{% static 'css/ad_view_product.css' %}">
+<div class="container mt-4">
+    <h2 class="text-center mb-4">All Customer Feedbacks</h2>
+
+    {% if feedbacks %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Buyer</th>
+                <th>Seller</th>
+                <th>Product</th>
+                <th>Rating</th>
+                <th>Review</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in feedbacks %}
+            <tr>
+                <td>{{ fb.user.username }}</td>
+                <td>{{ fb.seller.username }}</td>
+                <td>{{ fb.product.name }}</td>
+                <td>{{ fb.rating }}⭐</td>
+                <td>{{ fb.message }}</td>
+                <td>{{ fb.created_at|date:'d M Y' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-center text-muted">No feedback found.</p>
+    {% endif %}
+</div>

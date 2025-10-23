@@ -1,0 +1,55 @@
+/* Container styling */
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f0f8ff; /* light background around table */
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #e0ffff; /* light cyan table background */
+    color: #000; /* black text for table rows */
+    font-family: Arial, sans-serif;
+}
+
+/* Table heading styling */
+table thead th {
+    background-color: #e0ffff; /* light cyan */
+    color: #00008b; /* dark blue text */
+    font-weight: bold;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #b2d8d8;
+}
+
+/* Table body cells */
+table tbody td {
+    padding: 10px 12px;
+    border: 1px solid #b2d8d8;
+}
+
+/* Alternating row colors */
+table tbody tr:nth-child(even) {
+    background-color: #f0ffff; /* slightly lighter cyan */
+}
+
+/* Hover effect */
+table tbody tr:hover {
+    background-color: #d0f0f0;
+}
+
+/* Page heading styling, centered */
+h2 {
+    background-color: #e0ffff; /* same light cyan */
+    color: #00008b; /* dark blue text */
+    font-weight: bold;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-align: center; /* center the heading */
+    margin-bottom: 20px;
+}

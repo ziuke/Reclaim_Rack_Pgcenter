@@ -1,0 +1,60 @@
+body {
+    background-color: #f0f2f5; /* Light grey background */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Heading */
+h3 {
+    background-color: lightcyan;
+    color: darkblue;
+    text-align: center;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Chat box */
+.chat-box {
+    background-color: #f8f9fa; /* Light grey inside chat */
+    border-radius: 10px;
+    padding: 15px;
+    height: 400px;
+    overflow-y: auto;
+}
+
+/* Buyer message (right) */
+.buyer-msg {
+    background-color: #0d6efd; /* Dark blue */
+    color: white;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+/* Seller message (left) */
+.seller-msg {
+    background-color: #b3d7ff; /* Light blue */
+    color: black;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+/* Timestamp styling */
+.timestamp {
+    font-size: 0.7em;
+    color: #495057;
+    margin-top: 3px;
+}
+
+/* Input box */
+.input-group input.form-control {
+    background-color: #e9ecef; /* Light grey input */
+    border-radius: 8px 0 0 8px;
+    border: 1px solid #ced4da;
+}
+
+.input-group button {
+    border-radius: 0 8px 8px 0;
+}

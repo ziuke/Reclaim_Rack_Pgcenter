@@ -1,0 +1,38 @@
+{% load static %}
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/edit_profile.css' %}">
+
+
+<div class="profile-box">
+    <h3>Edit Profile</h3>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Profile Picture -->
+        <label>Profile Picture</label>
+        {% if user.profile.profile_picture %}
+            <img src="{{ user.profile.profile_picture.url }}" alt="Profile Picture" class="profile-picture-preview">
+        {% endif %}
+        <input type="file" name="profile_picture">
+
+        <!-- Username -->
+        <label>Username</label>
+        <input type="text" name="username" value="{{ user.username }}" required>
+
+        <!-- Email -->
+        <label>Email</label>
+        <input type="email" name="email" value="{{ user.email }}" required>
+
+        <!-- Password -->
+        <label>New Password</label>
+        <input type="password" name="password" placeholder="Leave blank to keep current password">
+
+        <label>Confirm Password</label>
+        <input type="password" name="password_confirm" placeholder="Confirm new password">
+
+        <div class="btn-center">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{% url 'my_account' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

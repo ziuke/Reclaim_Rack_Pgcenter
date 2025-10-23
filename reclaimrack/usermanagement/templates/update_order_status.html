@@ -1,0 +1,21 @@
+{% load static %}
+{% include 'header.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h3>Update Order Status for {{ order.product.name }}</h3>
+    <form method="post" class="mt-3">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="status" class="form-label">Select Status:</label>
+            <select name="status" id="status" class="form-select">
+                {% for code, name in status_choices %}
+                    <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Update</button>
+        <a href="{% url 'my_sales' %}" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+{% endblock %}

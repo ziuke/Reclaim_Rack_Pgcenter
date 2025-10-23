@@ -1,0 +1,60 @@
+/* Page heading */
+.page-heading {
+    background-color: lightcyan;
+    color: darkblue;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Main order box */
+.buy-box {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Product title */
+.product-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Product image */
+.product-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+/* Form labels */
+form label {
+    font-weight: bold;
+}
+
+/* Payment fields and button */
+.payment-field {
+    margin-top: 10px;
+}
+
+.btn-success {
+    font-weight: bold;
+}
+
+/* Price and Total */
+.buy-box p strong {
+    font-weight: bold;
+    color: darkblue;
+    font-size: 1.1rem;
+}

@@ -1,0 +1,38 @@
+{% load static %}
+{% include 'header.html' %}
+
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+
+<div class="wishlist-container">
+    <h2 class="wishlist-heading">My Wishlist</h2>
+
+    {% if wishlist_items %}
+    <div class="wishlist-grid">
+        {% for item in wishlist_items %}
+        <div class="wishlist-card">
+            {% if item.product.picture %}
+                <img src="{{ item.product.picture.url }}" alt="{{ item.product.name }}" class="product-image">
+            {% else %}
+                <img src="{% static 'images/no_image.png' %}" alt="No Image" class="product-image">
+            {% endif %}
+
+            <div class="product-info">
+                <h5 class="product-name">{{ item.product.name }}</h5>
+                <p><strong>Category:</strong> {{ item.product.category.name }}</p>
+                <p><strong>Current Rate:</strong> ₹{{ item.product.current_rate }}</p>
+                <p><strong>Original Price:</strong> ₹{{ item.product.original_price }}</p>
+                <p>{{ item.product.description|truncatechars:60 }}</p>
+                <p><strong>Seller:</strong> {{ item.product.user.username }}</p>
+            </div>
+
+            <div class="product-actions">
+                <a href="{% url 'buy_product' item.product.id %}" class="btn btn-success btn-sm">Buy Now</a>
+                <a href="{% url 'remove_from_wishlist' item.id %}" class="btn btn-danger btn-sm">Remove</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted mt-3">Your wishlist is empty.</p>
+    {% endif %}
+</div>

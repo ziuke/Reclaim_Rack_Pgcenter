@@ -1,0 +1,16 @@
+{% load static %}
+{% include 'header.html' %}
+
+<link rel="stylesheet" href="{% static 'css/add_product.css' %}">
+
+<div class="add-product-container">
+    <h2 class="page-heading">Edit Product</h2>
+
+    <form method="post" enctype="multipart/form-data" class="product-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn add-btn">Update Product</button>
+    </form>
+
+    <a href="{% url 'my_products' %}" class="back-link">Back to My Products</a>
+</div>

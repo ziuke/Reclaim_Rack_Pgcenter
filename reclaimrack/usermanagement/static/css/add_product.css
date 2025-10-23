@@ -1,0 +1,81 @@
+body {
+    background-color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== BOX CONTAINER ===== */
+.add-product-container {
+    width: 600px;
+    max-width: 90%;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+/* ===== HEADING ===== */
+.page-heading {
+    background: lightcyan;
+    color: darkblue;
+    text-align: center;
+    font-weight: bold;
+    padding: 15px 0;
+    font-size: 26px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+/* ===== FORM ===== */
+.product-form label {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.product-form input,
+.product-form select,
+.product-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+/* ===== ADD BUTTON ===== */
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: #007bff; /* blue color */
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #0056b3;
+}
+
+/* ===== BACK LINK ===== */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}

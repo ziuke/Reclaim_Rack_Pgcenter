@@ -1,0 +1,71 @@
+{% load static %}
+{% include 'header.html' %}
+
+<link rel="stylesheet" href="{% static 'css/all_products.css' %}">
+
+<div class="container my-5">
+
+    <!-- Page Heading -->
+    <h2 class="page-heading mb-4">All Products</h2>
+
+    <!-- Search & Filter Row -->
+    <form method="get" id="filterForm" class="d-flex flex-wrap justify-content-center mb-4 gap-0">
+        <input type="text" name="q" class="form-control search-box" placeholder="Search products..." value="{{ search_query }}">
+        
+        <select name="category" class="form-select category-box" onchange="document.getElementById('filterForm').submit()">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if selected_category|default:'' == category.id|stringformat:"s" %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-primary search-btn">Search</button>
+    </form>
+
+    <!-- Products Grid -->
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-lg-4 col-md-6 col-sm-12 d-flex">
+            <div class="product-card d-flex flex-column">
+                <div class="image-box">
+                    {% if product.picture %}
+                        <img src="{{ product.picture.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'images/no_image.png' %}" alt="No Image">
+                    {% endif %}
+                </div>
+
+                <div class="product-details flex-grow-1">
+                    <h5 class="product-name">{{ product.name }}</h5>
+                    <p><strong>Category:</strong> {{ product.category.name }}</p>
+                    <p><strong>Current Rate:</strong> ₹{{ product.current_rate }}</p>
+                    <p><strong>Original Price:</strong> ₹{{ product.original_price }}</p>
+                    <p><strong>Description:</strong> {{ product.description|truncatechars:60 }}</p>
+                    <p><strong>Seller:</strong> {{ product.user.username }}</p>
+                </div>
+
+                <div class="product-actions mt-2">
+                    {% if request.user.is_authenticated and request.user != product.user %}
+                        <a href="{% url 'buy_product' product.id %}" class="btn btn-success btn-sm action-btn">Buy Now</a>
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-warning btn-sm action-btn">Add to Cart</a>
+                        <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-info btn-sm action-btn">Wishlist</a>
+                        <a href="{% url 'chat_with_seller' product.id %}" class="btn btn-primary btn-sm action-btn">Chat</a>
+                    {% elif request.user == product.user %}
+                        <span class="text-muted">Your Product</span>
+                    {% else %}
+                        <span class="text-muted small">Login to interact</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">No products found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

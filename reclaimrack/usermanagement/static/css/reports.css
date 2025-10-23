@@ -1,0 +1,106 @@
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff; /* very light blue background */
+    margin: 0;
+    padding: 0;
+}
+
+/* Page heading */
+h2.text-center {
+    background-color: #e0ffff; /* light cyan */
+    color: #00008b; /* dark blue */
+    text-align: center;
+    padding: 15px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Form section (month/year selection) */
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background-color: #e6f9ff; /* very light cyan box */
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+form label {
+    font-weight: bold;
+    color: #004d99;
+}
+
+form select {
+    padding: 8px 10px;
+    border: 1px solid #b2d8d8;
+    border-radius: 6px;
+}
+
+form button {
+    background-color: #00bfff; /* cyan button */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background-color: #0099cc;
+}
+
+/* Summary section */
+p strong {
+    color: #004d99;
+}
+
+p {
+    font-size: 16px;
+    margin-left: 20px;
+}
+
+/* Table styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.table thead th {
+    background-color: #e0ffff; /* light cyan */
+    color: #00008b; /* dark blue */
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    border: 1px solid #b2d8d8;
+}
+
+.table tbody td {
+    text-align: center;
+    padding: 10px 12px;
+    border: 1px solid #b2d8d8;
+    background-color: #ffe6e6; /* light red/pink */
+    color: #000;
+}
+
+.table tbody tr:hover td {
+    background-color: #ffcccc; /* darker red hover */
+}
+
+/* No orders message */
+.text-muted {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Responsive table */
+.table-responsive {
+    overflow-x: auto;
+}

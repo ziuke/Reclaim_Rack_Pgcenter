@@ -1,0 +1,105 @@
+/* Container and body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Page heading */
+h2.text-center {
+    background-color: white; /* light cyan */
+    color: #00008b; /* dark blue */
+    text-align: center;
+    padding: 15px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Card for Add Advertisement */
+.card {
+    background-color: #e6f9ff; /* very light cyan */
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.card h5.card-title {
+    color: #004d99; /* dark blue */
+    font-weight: 600;
+}
+
+/* Form elements */
+.card input[type="text"],
+.card input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #b2d8d8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* Upload button */
+.card button {
+    background-color: #00bfff; /* cyan button */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background-color: #0099cc;
+}
+
+/* Existing advertisements heading */
+h4.text-secondary {
+    font-weight: bold;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    color: #004d99; /* dark blue */
+}
+
+/* Advertisement table styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+}
+
+.table thead th {
+    background-color: #e0ffff; /* light cyan */
+    color: #00008b; /* dark blue */
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    border: 1px solid #b2d8d8;
+}
+
+.table tbody td {
+    text-align: center;
+    padding: 10px 12px;
+    border: 1px solid #b2d8d8;
+    background-color: #ffe6e6; /* light red/pink for table rows */
+    color: #000; /* black text */
+    border-radius: 6px;
+}
+
+.table tbody td img {
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Table hover effect */
+.table tbody tr:hover td {
+    background-color: #ffcccc; /* slightly darker pink on hover */
+}
+
+/* Responsive table */
+.table-responsive {
+    overflow-x: auto;
+}

@@ -1,0 +1,124 @@
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main container for categories */
+.category-box {
+    max-width: 800px;
+    margin: 50px auto; /* centers the box with space from header */
+    padding: 30px;
+    background-color: white; /* very light cyan */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Heading inside box */
+.category-box h2 {
+    background-color: #e0ffff; /* light cyan */
+    color: #00008b; /* dark blue */
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Form inside box */
+.category-box form {
+    margin-bottom: 30px;
+}
+
+/* Form fields */
+.category-box form input,
+.category-box form select,
+.category-box form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #b2d8d8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* Add Category button */
+.category-box form button {
+    background-color: #00bfff; /* cyan */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.category-box form button:hover {
+    background-color: #0099cc;
+}
+
+/* Category list */
+.category-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Category items */
+.category-box ul li {
+    background-color: #e0f7ff; /* light cyan shade */
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between; /* category name left, buttons right */
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Category text */
+.category-box ul li span,
+.category-box ul li {
+    color: #004d99; /* dark blue text */
+    font-weight: 500;
+}
+
+/* Button group */
+.category-box ul li .button-group {
+    display: flex;
+    gap: 8px; /* spacing between buttons */
+}
+
+/* Edit button */
+.category-box ul li a.edit-btn {
+    background-color: #00cccc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.category-box ul li a.edit-btn:hover {
+    background-color: #009999;
+}
+
+/* Delete button */
+.category-box ul li a.delete-btn {
+    background-color: #0099ff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.category-box ul li a.delete-btn:hover {
+    background-color: #007acc;
+}

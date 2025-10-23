@@ -1,0 +1,26 @@
+{% load static %}
+{% include 'header.html' %}
+
+<div class="container mt-5">
+    <h2>Feedback for {{ order.product.name }}</h2>
+    <p><strong>Seller:</strong> {{ order.product.user.username }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Rating -->
+        <div class="mb-3">
+            <label for="id_rating" class="form-label">Rating (1-5 stars)</label>
+            {{ form.rating }}
+        </div>
+
+        <!-- Feedback message -->
+        <div class="mb-3">
+            {{ form.message.label_tag }}
+            {{ form.message }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Submit Feedback</button>
+        <a href="{% url 'orders_view' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

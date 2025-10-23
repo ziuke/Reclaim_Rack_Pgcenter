@@ -1,0 +1,56 @@
+{% load static %}
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/advertisement.css' %}">
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Manage Advertisements</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Add New Advertisement</h5>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.title.label_tag }}
+                    {{ form.title }}
+                </div>
+                <div class="mb-3">
+                    {{ form.image.label_tag }}
+                    {{ form.image }}
+                </div>
+                <button type="submit" class="btn btn-success">Upload Advertisement</button>
+            </form>
+        </div>
+    </div>
+
+    <h4 class="text-secondary mt-4">Existing Advertisements</h4>
+    {% if ads %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle mt-3">
+                <thead class="table-success text-center">
+                    <tr>
+                        <th>Sl.No</th>
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Uploaded On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ad in ads %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td class="text-center">
+                            <img src="{{ ad.image.url }}" alt="{{ ad.title }}" width="120" height="80" style="object-fit:cover; border-radius:8px;">
+                        </td>
+                        <td>{{ ad.title }}</td>
+                        <td class="text-center">{{ ad.created_at|date:"d M Y, h:i A" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-muted mt-3">No advertisements uploaded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
